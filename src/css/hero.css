@@ -1,0 +1,46 @@
+/* ==========================================================
+   ファーストビュー（ロゴ・日時・場所・カウントダウン）
+   ========================================================== */
+.hero{
+  position:relative;overflow:hidden;background:var(--c-red);color:var(--c-white);text-align:center;
+  padding:var(--header-h) var(--sp-side) 120px;
+  display:flex;flex-direction:column;align-items:center;
+}
+/* ロゴ画像は上下に赤い余白が多いので、表示では文字の部分だけに切り詰める */
+.hero-logo{width:min(84vw,440px);aspect-ratio:390/215;object-fit:cover;animation:pop 1s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:none;opacity:1}}
+
+/* 日時と場所のカード（いちばん大きく見せる情報） */
+.when{
+  position:relative;z-index:2;width:min(100%,460px);margin-top:6px;
+  background:var(--c-white);color:var(--c-black);border:var(--border);border-radius:var(--radius-lg);box-shadow:6px 6px 0 var(--c-black);
+  padding:22px 18px 20px;animation:fadeUp .7s .35s both;
+}
+.when .free{position:absolute;top:-18px;right:-8px;transform:rotate(6deg);font-size:var(--fs-md);padding:6px 16px;box-shadow:3px 3px 0 var(--c-black)}
+.when .year{font-family:var(--f-pop);font-size:var(--fs-lg);line-height:1;color:var(--c-red)}
+.when .date{font-family:var(--f-pop);font-size:var(--fs-hero-date);line-height:1.15;letter-spacing:-.01em;margin:4px 0 2px}
+.when .date small{font-size:.45em;margin-left:.1em;vertical-align:.3em}
+.when .time{display:inline-block;font-family:var(--f-pop);font-size:clamp(26px,8vw,40px);line-height:1.2;background:var(--c-black);color:var(--c-white);border-radius:var(--radius-pill);padding:4px 20px 6px}
+.when .place{margin-top:16px;padding-top:14px;border-top:2px dashed var(--c-line);font-weight:900;font-size:clamp(18px,5.2vw,24px);line-height:1.45}
+.when .place small{display:block;font-weight:700;font-size:var(--fs-sm);color:var(--c-gray);margin-top:2px}
+.when .rain{display:inline-block;margin-top:8px;font-size:var(--fs-xs);font-weight:900;color:var(--c-red)}
+
+.count{position:relative;z-index:2;margin-top:26px;display:flex;align-items:flex-end;gap:10px;animation:fadeUp .7s .6s both}
+.count small{font-weight:900;font-size:var(--fs-lg);padding-bottom:14px}
+.count .num{font-family:var(--f-pop);font-size:var(--fs-count);line-height:1;-webkit-text-stroke:3px var(--c-black);text-shadow:5px 5px 0 var(--c-black)}
+.count .unit{font-family:var(--f-pop);font-size:32px;padding-bottom:12px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* 泳ぐ鮎と波（さわれない飾り）。鮎はロゴの上下のレーンだけを泳ぐ */
+.fish-lane{position:relative;align-self:stretch;margin:0 calc(var(--sp-side) * -1);height:40px;pointer-events:none}
+.fish-lane.low{height:34px;margin-bottom:18px}
+.swim{position:absolute;left:0;top:0;bottom:0;margin:auto 0;width:72px;opacity:.9;animation:swim linear infinite backwards}
+@keyframes swim{from{transform:translateX(calc(100vw + 20px))}to{transform:translateX(-160px)}}
+.wave{position:absolute;left:0;bottom:-2px;width:200%;height:90px;pointer-events:none;animation:waveMove 14s linear infinite}
+.wave.back{opacity:.5;animation-duration:22s;bottom:8px}
+@keyframes waveMove{to{transform:translateX(-50%)}}
+
+@media (min-width:768px){
+  .hero{padding-bottom:150px}
+  .when{padding:28px 30px 24px}
+}

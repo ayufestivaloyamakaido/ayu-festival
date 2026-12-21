@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#FBF6EE"/>
+<path d="M0 230 Q 50 210 100 230 T 200 230 T 300 230 T 400 230 V300 H0Z" fill="#CFE6EE"/>
+<path d="M110 170 h180 a90 60 0 0 1 -180 0z" fill="#fff" stroke="#111" stroke-width="5"/><path d="M130 165 q 20 -50 70 -55 q 50 5 70 55" fill="#F2C14E" stroke="#111" stroke-width="4"/><path d="M175 100 q -10 -20 0 -40 M200 95 q -10 -20 0 -40 M225 100 q -10 -20 0 -40" fill="none" stroke="#6B6B6B" stroke-width="4" stroke-linecap="round"/>
+<text x="200" y="285" text-anchor="middle" font-family="Zen Maru Gothic, sans-serif" font-weight="700" font-size="15" fill="#6B6B6B">出店者 準備中</text>
+</svg>

@@ -1,0 +1,19 @@
+/* ==========================================================
+   写真のカルーセル（指でスワイプ／自動で進む）
+   ========================================================== */
+.gallery{padding:8px 0 40px;border-top:0}
+.gallery .track{
+  display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  padding:12px var(--sp-side) 18px;scroll-padding:0 var(--sp-side);scrollbar-width:none;
+}
+.gallery .track::-webkit-scrollbar{display:none}
+.gallery .slide{flex:0 0 86%;scroll-snap-align:center;border:var(--border);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow);background:var(--c-cream)}
+.gallery .slide img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.gallery .dots{display:flex;justify-content:center;gap:4px}
+/* 点は小さく見せつつ、押せる範囲は広く取る */
+.gallery .dots button{width:32px;height:32px;display:grid;place-items:center}
+.gallery .dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c-white);border:2.5px solid var(--c-black);transition:width .25s}
+.gallery .dots button[aria-current="true"]::before{width:26px;border-radius:999px;background:var(--c-red)}
+.gallery .hint{text-align:center;font-size:var(--fs-xs);font-weight:700;color:var(--c-gray);margin-top:2px}
+@media (min-width:768px){ .gallery .slide{flex-basis:46%} }
+@media (min-width:1200px){ .gallery .slide{flex-basis:32%} }

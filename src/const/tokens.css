@@ -1,0 +1,50 @@
+/* ==========================================================
+   デザインの定数（色・文字・大きさ・角丸・影）
+   ここを書き換えると、サイト全体の見た目が変わります。
+   ========================================================== */
+:root{
+  /* ---- 色（新ロゴから取った色） ---- */
+  --c-red:#C9161E;        /* ロゴの赤 */
+  --c-red-dark:#A10F16;   /* 押したとき */
+  --c-black:#111111;
+  --c-white:#FFFFFF;
+  --c-cream:#FBF6EE;      /* やわらかい背景 */
+  --c-gray:#6B6B6B;       /* 補足の文字 */
+  --c-line:#E4DED4;       /* 区切り線 */
+  --c-mask:rgba(17,17,17,.62); /* Coming Soon の幕 */
+
+  /* ---- 書体（丸い書体だけ） ---- */
+  --f-pop:"Mochiy Pop One","Zen Maru Gothic",sans-serif;   /* 見出し・数字 */
+  --f-body:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif; /* 本文 */
+
+  /* ---- 文字の大きさ（スマホ基準） ---- */
+  --fs-xs:12px;
+  --fs-sm:14px;
+  --fs-md:16px;   /* 本文 */
+  --fs-lg:19px;
+  --fs-xl:24px;
+  --fs-2xl:clamp(28px,7.5vw,44px);  /* セクション見出し */
+  --fs-hero-date:clamp(40px,12vw,72px);
+  --fs-count:clamp(72px,22vw,140px);
+
+  /* ---- 余白・角丸・影 ---- */
+  --sp-section:72px;
+  --sp-side:20px;
+  --radius-sm:14px;
+  --radius-md:20px;
+  --radius-lg:28px;
+  --radius-pill:999px;
+  --border:3px solid var(--c-black);
+  --shadow:5px 5px 0 var(--c-black);
+  --shadow-red:5px 5px 0 var(--c-red);
+  --shadow-pressed:1px 1px 0 var(--c-black);
+
+  /* ---- タップできる部品の最小サイズ ---- */
+  --tap-min:48px;
+
+  --wrap:min(1040px,100% - var(--sp-side) * 2);
+  --header-h:60px;
+}
+@media (min-width:768px){
+  :root{ --sp-section:110px; --fs-md:17px; }
+}

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#C9161E">
+<title>あゆ祭り 2027｜江戸の河川敷を現代へ ― 二子新地・多摩川河川敷</title>
+<meta name="description" content="2027年3月14日（日）11:00〜15:00、多摩川河川敷 瀬田ピクニック広場で「あゆ祭り」を開催。入場無料。鮎の塩焼き、地元のお酒とお茶、子ども向けの遊び。">
+
+<!-- 書体（丸い書体だけ） -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+
+<!-- 定数 → 土台 → 部品 → 各セクション の順に読み込む -->
+<link rel="stylesheet" href="const/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/carousel.css">
+<link rel="stylesheet" href="css/whatson.css">
+<link rel="stylesheet" href="css/about.css">
+<link rel="stylesheet" href="css/history.css">
+<link rel="stylesheet" href="css/share.css">
+<link rel="stylesheet" href="css/access.css">
+</head>
+<body>
+
+<!-- ヘッダー -->
+<header class="site-header" id="hd">
+  <a href="#top" class="h-logo">あゆ祭り</a>
+  <button class="menu-btn" id="menuOpen" type="button" aria-controls="drawer" aria-expanded="false"><span class="bars" aria-hidden="true"></span>メニュー</button>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-top">
+    <img src="images/logo/ayu_logo.png" alt="あゆ祭り">
+    <button class="close" type="button" aria-label="メニューを閉じる">×</button>
+  </div>
+  <nav>
+    <a href="#whatson">できること</a>
+    <a href="#about">あゆ祭りについて</a>
+    <a href="#history">二子と鮎の歴史</a>
+    <a href="#share">広めてください</a>
+    <a href="#access">アクセス</a>
+  </nav>
+  <a class="btn white wide drawer-sns" data-link="instagram" href="#"><img src="images/icons/instagram.svg" alt="">Instagramで最新情報を見る<span class="arrow">↗</span></a>
+</div>
+
+<!-- ファーストビュー -->
+<div class="hero" id="top">
+  <!-- 泳ぐ鮎は、ロゴの上と下の「通り道」だけを泳ぐ -->
+  <div class="fish-lane" aria-hidden="true"><img class="swim" src="images/icons/ayu.svg" alt="" style="animation-duration:19s;animation-delay:.6s"></div>
+  <h1><img class="hero-logo" src="images/logo/ayu_logo.png" alt="OYAMAKAIDO あゆ祭り 江戸の河川敷を現代へ"></h1>
+  <div class="fish-lane low" aria-hidden="true"><img class="swim" src="images/icons/ayu.svg" alt="" style="width:52px;animation-duration:25s;animation-delay:4s"></div>
+  <div class="when" id="when"><!-- js/hero.js が const/event.js から作る --></div>
+  <div class="count" aria-live="polite">
+    <small>開催まで あと</small><span class="num" id="days">0</span><span class="unit">日</span>
+  </div>
+
+  <svg class="wave back" viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q 180 0 360 60 T 720 60 T 1080 60 T 1440 60 T 1800 60 T 2160 60 T 2520 60 T 2880 60 V120 H0Z" fill="#FFFFFF"/></svg>
+  <svg class="wave" viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 Q 240 20 480 70 T 960 70 T 1440 70 T 1920 70 T 2400 70 T 2880 70 V120 H0Z" fill="#FFFFFF"/></svg>
+</div>
+
+<!-- 写真のカルーセル -->
+<section class="gallery" aria-label="写真">
+  <div class="track" id="galleryTrack"><!-- js/carousel.js が const/photos.js から作る --></div>
+  <div class="dots" id="galleryDots"></div>
+  <p class="hint">← 横にスワイプ →</p>
+</section>
+
+<!-- できること -->
+<section id="whatson">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="sec-label">できること</span>
+      <h2 class="sec-title">あゆ祭りで、<br><em>できること。</em></h2>
+      <p class="sec-lead">食べて、飲んで、遊んで。河川敷でまる一日楽しめる中身を準備しています。気になるものを押してみてください。</p>
+    </div>
+    <div class="cats reveal" id="cats"><!-- js/menu.js が const/menu.js から作る --></div>
+    <div id="catBlocks"></div>
+    <p class="menu-note">※内容は予定です。決まったものから順にお知らせします。写真はイメージです。</p>
+  </div>
+</section>
+
+<!-- あゆ祭りについて -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="story reveal">
+      <span class="sec-label">あゆ祭りについて</span>
+      <h2 class="sec-title">将軍家も味わった<br><em>多摩川の鮎</em>を、<br>もう一度この河原で。</h2>
+      <p>江戸時代、多摩川の鮎は江戸城に納められ、将軍家の食卓にのぼる名物でした。将軍や跡継ぎも、鮎漁の見物に多摩川を訪れています。</p>
+      <p>大正の終わりから昭和のはじめ、二子橋と玉川電車ができると、二子には料亭や芸者さんが集まり、「二子新地」と呼ばれるにぎやかな町になりました。</p>
+      <p>あゆ祭りは、そんな河川敷のにぎわいを、いまの二子新地でもう一度楽しむお祭りです。</p>
+    </div>
+    <div class="info-card reveal">
+      <div class="stamp">入場<br>無料!</div>
+      <dl id="infoList"><!-- js/info.js が const/event.js から作る --></dl>
+    </div>
+  </div>
+</section>
+
+<!-- 歴史 -->
+<section class="history" id="history">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="sec-label">二子と鮎の歴史</span>
+      <h2 class="sec-title">江戸から、いまへ。<br><em>鮎がつないだ</em>二子の物語</h2>
+    </div>
+    <div class="timeline" id="timeline">
+      <div class="t-item reveal"><div class="t-era">1669年<span>寛文9年</span></div><h3>溝口と二子、大山街道の宿場に</h3><p>旅人は「二子の渡し」で多摩川を越えていきました。</p></div>
+      <div class="t-item reveal"><div class="t-era">江戸時代前期</div><h3>多摩川の鮎、江戸城へ</h3><p>「御菜鮎」として江戸城に納められ、将軍家の食卓にのぼりました。</p></div>
+      <div class="t-item reveal"><div class="t-era">18世紀<span>吉宗の時代</span></div><h3>毎年千尾をこえる鮎を、ひと晩で江戸城へ</h3><p>夕方に馬の背に積み、翌朝までに届けました。</p></div>
+      <div class="t-item reveal"><div class="t-era">1832年<span>天保3年</span></div><h3>のちの将軍の一行が、鮎の手づかみに挑む</h3><p>のちの12代将軍・家慶の一行が対岸の瀬田村で鮎漁を見物し、川に入って手づかみにも挑みました。</p></div>
+      <div class="t-item reveal"><div class="t-era">明治時代〜</div><h3>鮎漁見物の行楽地に</h3><p>誰でも漁ができる川になり、屋形船から鮎漁を見物する遊びが広まりました。</p></div>
+      <div class="t-item reveal"><div class="t-era">1925年<span>大正14年</span></div><h3>二子橋ができ、渡しの時代が終わる</h3><p>江戸から続いた「二子の渡し」は、その役目を終えました。</p></div>
+      <div class="t-item reveal"><div class="t-era">1927年<span>昭和2年</span></div><h3>玉川電車が通り、いまの二子新地駅ができる</h3><p>渋谷から溝ノ口まで電車が通り、「二子」の停留所ができました。</p></div>
+      <div class="t-item reveal"><div class="t-era">昭和のはじめ</div><h3>「二子新地」のにぎわい</h3><p>料亭や待合、芸者置屋が集まり、芸者さんは最盛期に百人近く。にぎやかな町になりました。</p></div>
+      <div class="t-item reveal"><div class="t-era">2012年<span>平成24年</span></div><h3>多摩川に、鮎が戻ってきた</h3><p>のぼってきた鮎は推定1,194万尾。調査を始めてから最多でした（東京都調べ）。</p></div>
+      <div class="t-item now reveal"><div class="t-era">2027年<span>いま</span></div><h3>あゆ祭り、はじまる</h3><p>鮎の川で、こんどはみんなでお祭りを。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 最新情報 -->
+<section class="news" id="news">
+  <div class="wrap reveal">
+    <div class="box">
+      <span class="sec-label">最新情報</span>
+      <h2 class="sec-title">最新情報は<br><em>Instagram</em>で</h2>
+      <p>出店者や内容は、決まりしだいお知らせします。</p>
+      <a class="btn red" data-link="instagram" href="#"><img src="images/icons/instagram.svg" alt="">フォローする<span class="arrow">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 広めてください -->
+<section class="spread" id="share">
+  <div class="wrap reveal">
+    <div class="box">
+      <div class="poster-wrap">
+        <span class="sticker">毎日かわる!</span>
+        <canvas id="cv" width="1080" height="1920" aria-label="今日のカウントダウン画像"></canvas>
+      </div>
+      <div>
+        <span class="sec-label">広めてください</span>
+        <h2 class="sec-title">あゆ祭りを、<br>いっしょに<br><em>広めてください！</em></h2>
+        <p class="lead">この画像は、毎日数字が変わる「今日のカウントダウン」。ストーリーズに貼って、当日まで一緒に数えてもらえるとうれしいです。</p>
+        <ol class="steps">
+          <li><i>1</i>下のボタンで、今日の画像をシェア</li>
+          <li><i>2</i>Instagram のストーリーズを選ぶ</li>
+          <li><i>3</i>#あゆ祭り をつけて投稿！</li>
+        </ol>
+        <div class="share-btns">
+          <button class="btn red" id="shareImg" type="button"><img src="images/icons/instagram.svg" alt="">Instagramでシェア<span class="arrow">→</span></button>
+          <button class="btn white" id="saveImg" type="button"><img src="images/icons/download.svg" alt="">画像を保存<span class="arrow">↓</span></button>
+        </div>
+        <div class="htags">
+          <p>押すとハッシュタグをコピーできます</p>
+          <div class="list" id="htagList"></div>
+        </div>
+        <p class="share-note">※スマホでは、共有画面から Instagram を選べます。パソコンでは画像の保存になります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- アクセス -->
+<section class="access" id="access">
+  <div class="wrap access-grid">
+    <div class="reveal">
+      <span class="sec-label">アクセス</span>
+      <h2 class="sec-title">会場へのアクセス</h2>
+      <dl id="accessList"><!-- js/info.js が作る --></dl>
+    </div>
+    <a class="map reveal tap" id="mapLink" href="#" target="_blank" rel="noopener" aria-label="Googleマップで会場をひらく">
+      <iframe id="mapFrame" title="会場の地図" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe>
+      <span class="btn open"><img src="images/icons/pin.svg" alt="">Googleマップでひらく<span class="arrow">↗</span></span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <img class="f-logo" src="images/logo/ayu_logo.png" alt="あゆ祭り">
+  <p class="big">川辺で会いましょう。</p>
+  <div class="sns"><a class="btn white" data-link="instagram" href="#"><img src="images/icons/instagram.svg" alt="">Instagram<span class="arrow">↗</span></a></div>
+  <p class="org">主催：<span data-ev="host"></span><br>後援：<span data-ev="support"></span></p>
+  <p class="credits">画像出典：みぞのくち醸造所（mediall）／カワサキノサケ「出穂」（タウンニュース）／田中屋／鮎の塩焼き：OKJaguar（CC BY-SA 4.0・Wikimedia Commons）</p>
+  <small>© 2027 あゆ祭り</small>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<!-- 定数 → 道具 → 各機能 → 最後に表示アニメーション -->
+<script src="const/event.js"></script>
+<script src="const/menu.js"></script>
+<script src="const/photos.js"></script>
+<script src="js/util.js"></script>
+<script src="js/header.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/carousel.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/info.js"></script>
+<script src="js/poster.js"></script>
+<script src="js/reveal.js"></script>
+</body>
+</html>

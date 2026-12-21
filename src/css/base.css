@@ -1,0 +1,37 @@
+/* ==========================================================
+   土台（リセット・本文・共通の見出し）
+   スマホを基準に書き、768px 以上で広げます。
+   ========================================================== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--header-h);-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--f-body);font-weight:500;font-size:var(--fs-md);line-height:1.85;
+  color:var(--c-black);background:var(--c-white);overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent; /* タップ時の青い枠は消し、代わりに押した表現を出す */
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--c-red);outline-offset:3px}
+
+.wrap{width:var(--wrap);margin:0 auto}
+
+section{padding:var(--sp-section) 0;position:relative}
+section + section{border-top:var(--border)}
+
+/* セクション見出し：小さな鮎のしるし＋丸い太字 */
+.sec-label{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-pop);color:var(--c-red);font-size:var(--fs-sm);margin-bottom:8px}
+.sec-label::before{content:"";width:28px;height:12px;background:url("../images/icons/ayu_mark.svg") no-repeat center/contain}
+.sec-title{font-family:var(--f-pop);font-weight:400;font-size:var(--fs-2xl);line-height:1.4;margin-bottom:20px;letter-spacing:.01em}
+.sec-title em{font-style:normal;color:var(--c-red)}
+.sec-lead{margin-bottom:28px}
+
+/* スクロールで出てくる */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.reveal.on{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+.nb{display:inline-block}
