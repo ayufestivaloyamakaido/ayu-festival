@@ -24,6 +24,14 @@
 .btn.wide{width:100%}
 .btn .arrow{margin-left:auto;font-family:var(--f-pop);font-size:18px}
 
+/* 外のサイトへ飛ぶ印：丸の中に斜めの矢印（文字の「↗」はスマホで絵文字になるため、図形で描く） */
+.arrow-out{
+  flex:none;display:grid;place-items:center;width:28px;height:28px;margin:-3px -10px -3px auto;
+  border-radius:50%;background:var(--c-red);color:var(--c-white);
+}
+.arrow-out::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8.5 7H17v8.5'/%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8.5 7H17v8.5'/%3E%3C/svg%3E") no-repeat center/contain}
+.btn.red .arrow-out{background:var(--c-white);color:var(--c-red)}
+
 /* 押した瞬間：影がなくなって沈む */
 .tap{transition:transform .08s,box-shadow .08s}
 .btn:active,.tap:active{transform:translate(4px,4px);box-shadow:var(--shadow-pressed)}
@@ -53,7 +61,7 @@ a.card{cursor:pointer}
   background:var(--c-black);color:var(--c-white);font-weight:900;font-size:var(--fs-sm);
 }
 .card .more::after{content:"→";font-family:var(--f-pop);font-size:18px}
-.card .more.ext::after{content:"↗"}
+.card .more.ext::after{content:none} /* 外のサイトへ飛ぶカードは .arrow-out を使う */
 .card .later{margin-top:14px;padding:10px 0 0;border-top:2px dotted var(--c-line);font-size:var(--fs-xs);font-weight:700;color:var(--c-gray)}
 
 /* ---- Coming Soon の幕 ---- */

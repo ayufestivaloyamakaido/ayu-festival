@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
       : '';
     const mask = it.soon ? '<div class="soon-mask"><b>Coming Soon</b><small>近日発表</small></div>' : '';
     const foot = it.link
-      ? '<span class="more ext">くわしく見る</span>'
+      ? '<span class="more ext">くわしく見る<span class="arrow-out" aria-hidden="true"></span></span>'
       : '<span class="later">くわしい内容は、決まりしだいお知らせします</span>';
     return `<${tag}${attr}>
       <div class="pic">${pic}${mask}</div>

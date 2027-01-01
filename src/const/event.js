@@ -26,7 +26,8 @@ AYU.EVENT = {
 };
 
 AYU.LINKS = {
-  instagram: '#', // TODO: 公式Instagramのアカウントが決まったら差し替え
+  // 公式Instagram。スマホでは、アプリが入っていればアプリで開く（https のURLのままにしておくこと）
+  instagram: 'https://www.instagram.com/ayu.fes.oyamakaido',
   // 地図：埋め込み用（iframe）と、タップでGoogleマップアプリを開く用
   mapQuery: '多摩川緑地 瀬田ピクニック広場',
   // 会場の座標（川崎市高津区瀬田9-7 付近）。地図のピンはこの位置に立つ
