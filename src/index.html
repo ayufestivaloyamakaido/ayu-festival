@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="css/header.css">
 <link rel="stylesheet" href="css/hero.css">
 <link rel="stylesheet" href="css/carousel.css">
+<link rel="stylesheet" href="css/notice.css">
 <link rel="stylesheet" href="css/whatson.css">
 <link rel="stylesheet" href="css/about.css">
 <link rel="stylesheet" href="css/history.css">
@@ -39,6 +40,7 @@
     <button class="close" type="button" aria-label="メニューを閉じる">×</button>
   </div>
   <nav>
+    <a href="#notices">お知らせ</a>
     <a href="#whatson">できること</a>
     <a href="#about">あゆ祭りについて</a>
     <a href="#history">二子と鮎の歴史</a>
@@ -68,6 +70,15 @@
   <div class="track" id="galleryTrack"><!-- js/carousel.js が const/photos.js から作る --></div>
   <div class="dots" id="galleryDots"></div>
   <p class="hint">← 横にスワイプ →</p>
+</section>
+
+<!-- お知らせ -->
+<section class="notices" id="notices">
+  <div class="wrap reveal">
+    <span class="sec-label">お知らせ</span>
+    <h2 class="sec-title">決まったこと、<br><em>続々お知らせ。</em></h2>
+    <div id="noticeList"><!-- js/news.js が const/news.js から作る --></div>
+  </div>
 </section>
 
 <!-- できること -->
@@ -194,12 +205,14 @@
 
 <!-- 定数 → 道具 → 各機能 → 最後に表示アニメーション -->
 <script src="const/event.js"></script>
+<script src="const/news.js"></script>
 <script src="const/menu.js"></script>
 <script src="const/photos.js"></script>
 <script src="js/util.js"></script>
 <script src="js/header.js"></script>
 <script src="js/hero.js"></script>
 <script src="js/carousel.js"></script>
+<script src="js/news.js"></script>
 <script src="js/menu.js"></script>
 <script src="js/info.js"></script>
 <script src="js/poster.js"></script>
